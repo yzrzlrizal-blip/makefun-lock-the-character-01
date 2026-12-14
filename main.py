@@ -44,7 +44,8 @@ def anchor_main() -> int:
     payload = anchor_bytes()
     formula = anchor_checked(payload)
     anchor_deliver(payload)
-    sys.stdout.write(formula + "\n")
+    # Display newline only; the anchor formula stays byte-identical.
+    sys.stdout.write(formula.rstrip("\n") + "\n")
     return 0
 
 
